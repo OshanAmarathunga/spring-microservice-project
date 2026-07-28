@@ -1,0 +1,32 @@
+services:
+  eureka-server:
+    image:eureka-server:v1
+    container_name:eureka-server
+    ports:
+      -"8761:8761"
+
+gateway:
+    image: gateway:v1
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+
+
+  employee-service:
+    image: employee-service:v1
+    container_name: employee-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka-server
+
+
+  payment-service:
+    image: payment-service:v1
+    container_name: payment-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - eureka-server
